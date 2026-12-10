@@ -1,0 +1,303 @@
+{
+  "datasets": [
+    {
+      "name": "0ea0cfa7",
+      "displayName": "Fashion Retail Data Insights Summary",
+      "queryLines": [
+        "SELECT *\r\n",
+        "FROM workspace.default.fashion_retail_clean;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "2e104114",
+      "displayName": "SQL Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "best-selling-fashion-products",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "0ea0cfa7",
+                  "fields": [
+                    {
+                      "name": "item_purchased",
+                      "expression": "`item_purchased`"
+                    },
+                    {
+                      "name": "count(customer_id)",
+                      "expression": "COUNT(`customer_id`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Best-Selling Fashion Products",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "item_purchased",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "count(customer_id)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "monthly-recorded-revenue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "0ea0cfa7",
+                  "fields": [
+                    {
+                      "name": "monthly(purchase_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `purchase_date`)"
+                    },
+                    {
+                      "name": "sum(purchase_amount)",
+                      "expression": "SUM(`purchase_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "\tMonthly Recorded Revenue",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(purchase_date)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(purchase_amount)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "1b0f69fc",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "payment-method",
+            "queries": [
+              {
+                "name": "dashboards/01f1f36a9a2010e5a27441dbc1d0cd3a/datasets/01f1f36afe0112a493dfddffa6b1266a_payment_method",
+                "query": {
+                  "datasetName": "0ea0cfa7",
+                  "fields": [
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    },
+                    {
+                      "name": "payment_method_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Payment Method",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "payment_method",
+                    "queryName": "dashboards/01f1f36a9a2010e5a27441dbc1d0cd3a/datasets/01f1f36afe0112a493dfddffa6b1266a_payment_method"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "purchase-date",
+            "queries": [
+              {
+                "name": "dashboards/01f1f36a9a2010e5a27441dbc1d0cd3a/datasets/01f1f36afe0112a493dfddffa6b1266a_purchase_date",
+                "query": {
+                  "datasetName": "0ea0cfa7",
+                  "fields": [
+                    {
+                      "name": "purchase_date",
+                      "expression": "`purchase_date`"
+                    },
+                    {
+                      "name": "purchase_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "selection": {
+                "defaultSelection": {
+                  "operator": {
+                    "operator": "AND",
+                    "args": []
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Purchase Date",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "purchase_date",
+                    "queryName": "dashboards/01f1f36a9a2010e5a27441dbc1d0cd3a/datasets/01f1f36afe0112a493dfddffa6b1266a_purchase_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "e4ab313e",
+            "queries": [
+              {
+                "name": "dashboards/01f1f36a9a2010e5a27441dbc1d0cd3a/datasets/01f1f36afe0112a493dfddffa6b1266a_purchase_date",
+                "query": {
+                  "datasetName": "0ea0cfa7",
+                  "fields": [
+                    {
+                      "name": "purchase_date",
+                      "expression": "`purchase_date`"
+                    },
+                    {
+                      "name": "purchase_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "filter-date-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "purchase_date",
+                    "queryName": "dashboards/01f1f36a9a2010e5a27441dbc1d0cd3a/datasets/01f1f36afe0112a493dfddffa6b1266a_purchase_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
